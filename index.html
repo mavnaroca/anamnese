@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anamnese — Fisioterapia</title>
+<style>
+  :root{
+    --ink:#1c2b33;
+    --teal:#0e7c7b;
+    --teal-dark:#0a5f5e;
+    --teal-light:#e3f3f2;
+    --sand:#f6f4ef;
+    --card:#ffffff;
+    --line:#e7ebee;
+    --muted:#7c8a92;
+    --verde:#2f9e5b;
+    --vermelho:#c14a4a;
+    --amarelo:#c98a1e;
+    --laranja:#d9642c;
+    --shadow:0 4px 14px rgba(20,40,45,0.08);
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--sand); color:var(--ink); padding-bottom:80px;}
+
+  header{
+    background:linear-gradient(135deg,var(--teal-dark),var(--teal));
+    color:#fff; padding:16px 14px 14px; box-shadow:var(--shadow);
+    position:sticky; top:0; z-index:20;
+  }
+  .header-top{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+  .header-title{margin:0; display:flex; align-items:center; gap:9px; min-width:0;}
+  .header-title #header-icone{font-size:1.35rem; flex:none;}
+  .header-nome{font-size:1.02rem; font-weight:bold; letter-spacing:.2px; line-height:1.2;}
+  .header-contexto{
+    margin-top:11px; background:rgba(255,255,255,.15); border-radius:10px;
+    padding:8px 11px; font-size:.82rem; font-weight:bold; line-height:1.3;
+  }
+  .header-contexto span{display:block; font-size:.68rem; font-weight:normal; opacity:.85; margin-top:2px;}
+  .voltar-btn{
+    background:rgba(255,255,255,.18); border:none; color:#fff; border-radius:9px;
+    padding:7px 12px; font-size:.8rem; font-weight:bold; cursor:pointer;
+  }
+  .header-sub{font-size:.7rem; opacity:.85; margin-top:1px;}
+
+  main{padding:14px 12px; max-width:560px; margin:0 auto;}
+
+  /* ---------- busca ---------- */
+  .busca-wrap{position:relative; margin-bottom:14px;}
+  .busca-wrap input{
+    width:100%; padding:13px 14px 13px 40px; border-radius:12px; border:1px solid #d7dee2;
+    font-size:.95rem; font-family:inherit; color:var(--ink); box-shadow:var(--shadow);
+  }
+  .busca-wrap input:focus{outline:2px solid var(--teal-light); border-color:var(--teal);}
+  .busca-icone{position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:1rem; opacity:.5;}
+
+  .nova-btn{
+    width:100%; padding:14px; border-radius:12px; border:none; background:var(--teal); color:#fff;
+    font-size:.95rem; font-weight:bold; cursor:pointer; box-shadow:var(--shadow); margin-bottom:16px;
+  }
+  .nova-btn:active{background:var(--teal-dark);}
+
+  .lista-titulo{
+    font-size:.75rem; color:var(--muted); font-weight:bold; text-transform:uppercase;
+    letter-spacing:.4px; margin:0 0 8px 2px;
+  }
+  .paciente-card{
+    background:var(--card); border-radius:12px; padding:13px 14px; box-shadow:var(--shadow);
+    margin-bottom:9px; cursor:pointer; border-left:4px solid var(--teal);
+  }
+  .paciente-card:active{background:var(--teal-light);}
+  .paciente-nome{font-weight:bold; font-size:.95rem; margin-bottom:4px; overflow-wrap:anywhere;}
+  .paciente-meta{font-size:.74rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
+  .paciente-queixa{
+    font-size:.78rem; color:#5c6b73; margin-top:6px; line-height:1.35;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .pill{
+    font-size:.66rem; font-weight:bold; border-radius:9px; padding:2px 8px; white-space:nowrap;
+    background:var(--teal-light); color:var(--teal-dark);
+  }
+  .pill-aval{background:#eef1f3; color:var(--muted);}
+  .vazio{
+    text-align:center; color:#9aa7ad; font-size:.88rem; padding:26px 14px; line-height:1.5;
+    background:var(--card); border-radius:12px; box-shadow:var(--shadow);
+  }
+
+  /* ---------- formulário ---------- */
+  .bloco{
+    background:var(--card); border-radius:14px; padding:14px; box-shadow:var(--shadow);
+    margin-bottom:12px; border-top:4px solid var(--teal);
+  }
+  .bloco h2{
+    margin:0 0 4px; font-size:.92rem; color:var(--teal-dark);
+    display:flex; align-items:center; gap:7px;
+  }
+  .bloco .dica{margin:0 0 10px; font-size:.72rem; color:var(--muted); line-height:1.35;}
+  .bloco-tto{border-top-color:var(--laranja);}
+  .bloco-tto h2{color:#9a3b12;}
+
+  label{font-size:.78rem; color:var(--muted); font-weight:bold; display:block; margin-bottom:5px;}
+  textarea, input[type=text], input[type=number], input[type=date]{
+    width:100%; padding:9px 10px; border-radius:9px; border:1px solid #d7dee2;
+    font-size:.9rem; font-family:inherit; color:var(--ink); background:#fff;
+  }
+  textarea{resize:vertical; min-height:76px; line-height:1.4;}
+  textarea:focus, input:focus{outline:2px solid var(--teal-light); border-color:var(--teal);}
+  .campo{margin-bottom:12px;}
+  .campo:last-child{margin-bottom:0;}
+  .campo-duplo{display:flex; gap:10px;}
+  .campo-duplo > *{flex:1; min-width:0;}
+
+  /* chips de escolha */
+  .chips{display:flex; flex-wrap:wrap; gap:6px;}
+  .chip{
+    border-radius:11px; padding:6px 12px; font-size:.78rem; font-weight:bold; cursor:pointer;
+    border:1px solid #d7dee2; background:#fbfcfd; color:var(--muted); font-family:inherit;
+  }
+  .chip.ativo{background:var(--teal-light); border-color:var(--teal); color:var(--teal-dark);}
+  .chip.ativo-alerta{background:#fdf1de; border-color:var(--amarelo); color:#8a5c10;}
+
+  .sub-campo{
+    margin-top:8px; padding-left:11px; border-left:3px solid var(--teal-light);
+  }
+  .linha-social{padding:11px 0; border-bottom:1px solid var(--line);}
+  .linha-social:last-child{border-bottom:none; padding-bottom:0;}
+  .linha-social > label{margin-bottom:6px;}
+
+  /* medicamentos */
+  .med-item{
+    border:1px solid var(--line); border-radius:11px; padding:11px; margin-bottom:9px; background:#fbfcfd;
+  }
+  .med-topo{display:flex; align-items:center; gap:8px; margin-bottom:8px;}
+  .med-num{
+    flex:none; width:22px; height:22px; border-radius:50%; background:var(--teal-light);
+    color:var(--teal-dark); font-size:.7rem; font-weight:bold;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .med-topo input{flex:1;}
+  .med-remover{
+    flex:none; background:none; border:none; color:#b7c1c6; font-size:.95rem; cursor:pointer; padding:2px 5px;
+  }
+  .add-linha-btn{
+    width:100%; padding:10px; border-radius:9px; border:1px dashed var(--teal);
+    background:none; color:var(--teal-dark); font-size:.82rem; font-weight:bold;
+    cursor:pointer; font-family:inherit;
+  }
+
+  /* EVA */
+  .eva-wrap{margin-top:4px;}
+  .eva-topo{display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;}
+  .eva-valor{
+    font-size:1.5rem; font-weight:bold; line-height:1;
+    min-width:56px; text-align:center; border-radius:10px; padding:6px 8px; color:#fff;
+  }
+  .eva-rotulo{font-size:.78rem; font-weight:bold;}
+  input[type=range]{width:100%; accent-color:var(--teal); height:26px;}
+  .eva-escala{display:flex; justify-content:space-between; font-size:.66rem; color:var(--muted); margin-top:-2px;}
+
+  /* barra fixa de ações */
+  .barra-acoes{
+    position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid var(--line);
+    padding:10px 12px; display:flex; gap:8px; z-index:30; box-shadow:0 -4px 14px rgba(20,40,45,0.07);
+  }
+  .barra-acoes > *{flex:1;}
+  .btn{
+    padding:13px 10px; border-radius:11px; font-size:.88rem; font-weight:bold;
+    cursor:pointer; font-family:inherit; border:1px solid transparent;
+  }
+  .btn-principal{background:var(--teal); color:#fff; border:none;}
+  .btn-principal:active{background:var(--teal-dark);}
+  .btn-secundario{background:#fff; color:var(--teal-dark); border-color:var(--teal);}
+  .btn-perigo{background:#fff; color:var(--vermelho); border-color:var(--vermelho); flex:none; padding:13px 15px;}
+
+  .aviso-obrigatorio{
+    background:#faeaea; color:var(--vermelho); border-radius:10px; padding:10px 12px;
+    font-size:.8rem; font-weight:bold; margin-bottom:12px; display:none;
+  }
+  .campo-faltando input, .campo-faltando textarea{border-color:var(--vermelho); background:#fffafa;}
+
+  .sync-chip{
+    font-size:.64rem; background:rgba(255,255,255,.18); padding:3px 9px; border-radius:12px;
+    display:inline-flex; align-items:center; gap:5px; white-space:nowrap; margin-left:auto;
+  }
+  #sync-dot{display:inline-block; width:7px; height:7px; border-radius:50%; background:#f2c94c; flex:none;}
+  #sync-dot.ok{background:#7ee0a8;}
+  #sync-dot.erro{background:#f28b82;}
+  #sync-dot.sync{background:#ffffff; animation:pulsar 1s ease-in-out infinite;}
+  #url-script{font-size:.75rem; padding:8px 9px;}
+  .backup-caixa code{background:rgba(0,0,0,.06); padding:1px 4px; border-radius:4px; font-size:.9em;}
+
+  /* ---------- ditado por voz ---------- */
+  .voz-linha{display:flex; justify-content:flex-end; margin-top:5px;}
+  .voz-btn{
+    background:#fbfcfd; border:1px solid #d7dee2; border-radius:9px; color:var(--muted);
+    font-size:.74rem; font-weight:bold; padding:5px 11px; cursor:pointer; font-family:inherit;
+    display:inline-flex; align-items:center; gap:5px;
+  }
+  .voz-btn:active{background:var(--teal-light);}
+  .voz-btn.gravando{
+    background:#faeaea; border-color:var(--vermelho); color:var(--vermelho);
+    animation:pulsar 1.1s ease-in-out infinite;
+  }
+  @keyframes pulsar{0%,100%{opacity:1;} 50%{opacity:.55;}}
+  .voz-aviso{
+    background:var(--teal-light); border-radius:10px; padding:10px 12px; margin-bottom:12px;
+    font-size:.75rem; color:var(--teal-dark); line-height:1.4;
+  }
+
+  .backup-caixa{
+    margin-top:20px; background:var(--card); border-radius:12px; padding:13px 14px;
+    box-shadow:var(--shadow); border-left:4px solid var(--muted);
+  }
+  .backup-titulo{margin:0 0 5px; font-size:.82rem; font-weight:bold; color:var(--ink);}
+  .backup-dica{margin:0 0 10px; font-size:.74rem; color:var(--muted); line-height:1.4;}
+  .backup-linha{display:flex; gap:8px;}
+  .backup-btn{
+    flex:1; padding:10px; border-radius:9px; border:1px solid #d7dee2; background:#fbfcfd;
+    color:var(--ink); font-size:.8rem; font-weight:bold; cursor:pointer; font-family:inherit;
+  }
+  .backup-btn:active{background:var(--teal-light);}
+
+  #toast{
+    position:fixed; left:50%; bottom:82px; transform:translateX(-50%) translateY(20px);
+    background:var(--ink); color:#fff; padding:11px 18px; border-radius:24px;
+    font-size:.88rem; opacity:0; transition:all .25s; pointer-events:none; box-shadow:var(--shadow);
+    max-width:88%; text-align:center; z-index:40;
+  }
+  #toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  .oculto{display:none !important;}
+
+  /* leitura / impressão */
+  .leitura-bloco{background:var(--card); border-radius:14px; padding:14px; box-shadow:var(--shadow); margin-bottom:12px;}
+  .leitura-capa{border-top:4px solid var(--teal); text-align:center;}
+  .capa-prof{font-size:1rem; font-weight:bold; color:var(--teal-dark);}
+  .capa-sub{font-size:.72rem; color:var(--muted); margin-bottom:10px;}
+  .capa-paciente{font-size:1.05rem; font-weight:bold; margin-top:8px; overflow-wrap:anywhere;}
+  .capa-data{font-size:.78rem; color:var(--muted); margin-top:3px;}
+
+  .leitura-bloco h3{margin:0 0 6px; font-size:.85rem; color:var(--teal-dark);}
+  .leitura-texto{font-size:.88rem; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere;}
+  .leitura-vazio{color:#b7c1c6; font-style:italic;}
+
+  @media print{
+    header, .barra-acoes, #toast, .nova-btn, .busca-wrap{display:none !important;}
+    body{background:#fff; padding:0;}
+    main{max-width:none; padding:0;}
+    .leitura-bloco{box-shadow:none; border-bottom:1px solid #ddd; border-radius:0; page-break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="header-title">
+      <span id="header-icone">🩺</span>
+      <div>
+        <div class="header-nome">Dr. Fellipe Carvalho</div>
+        <div class="header-sub">Avaliação fisioterapêutica</div>
+      </div>
+    </div>
+    <div class="sync-chip" id="sync-chip"><span id="sync-dot"></span><span id="sync-txt">só neste aparelho</span></div>
+    <button type="button" class="voltar-btn oculto" id="voltar-btn" onclick="irParaLista()">‹ Voltar</button>
+  </div>
+  <div class="header-contexto oculto" id="header-contexto"></div>
+</header>
+
+<main>
+
+  <!-- ==================== TELA: LISTA / BUSCA ==================== -->
+  <div id="view-lista">
+    <button type="button" class="nova-btn" onclick="novaAnamnese()">+ Nova anamnese</button>
+
+    <div class="busca-wrap">
+      <span class="busca-icone">🔍</span>
+      <input type="text" id="busca-input" placeholder="Buscar paciente pelo nome…" autocomplete="off">
+    </div>
+
+    <p class="lista-titulo" id="lista-titulo">Anamneses salvas</p>
+    <div id="lista-resultado"></div>
+
+    <div class="backup-caixa">
+      <p class="backup-titulo">☁️ Sincronizar com a planilha</p>
+      <p class="backup-dica" id="config-dica">Se você abriu pelo seu link de conexão, isto aqui já está preenchido e não precisa mexer.<br><br>Este campo é só o plano B: se um dia o aparelho esquecer, cole aqui o endereço da sua planilha (a URL que termina em <code>/exec</code>). Ele fica guardado só neste aparelho, nunca na página publicada.</p>
+      <input type="text" id="url-script" placeholder="https://script.google.com/…/exec" autocomplete="off" spellcheck="false">
+      <div class="backup-linha" style="margin-top:8px;">
+        <button type="button" class="backup-btn" onclick="salvarUrlScript()">Salvar URL</button>
+        <button type="button" class="backup-btn" onclick="sincronizar(false)">↻ Sincronizar agora</button>
+      </div>
+    </div>
+
+    <div class="backup-caixa">
+      <p class="backup-titulo">🔐 Cópia de segurança</p>
+      <p class="backup-dica">As anamneses ficam guardadas só neste aparelho. Salve uma cópia de vez em quando — é ela que salva você se trocar de celular ou limpar o navegador.</p>
+      <div class="backup-linha">
+        <button type="button" class="backup-btn" onclick="exportarBackup()">⬇ Salvar cópia</button>
+        <button type="button" class="backup-btn" onclick="document.getElementById('arquivo-backup').click()">⬆ Restaurar</button>
+      </div>
+      <input type="file" id="arquivo-backup" accept="application/json,.json" style="display:none">
+    </div>
+  </div>
+
+  <!-- ==================== TELA: LEITURA ==================== -->
+  <div id="view-leitura" class="oculto">
+    <div id="leitura-conteudo"></div>
+  </div>
+
+  <!-- ==================== TELA: FORMULÁRIO ==================== -->
+  <div id="view-form" class="oculto">
+
+    <div class="aviso-obrigatorio" id="aviso-obrigatorio"></div>
+    <div class="voz-aviso oculto" id="voz-aviso">🎤 Os campos grandes têm o botão <strong>Ditar</strong>: toque, fale, e o texto vai sendo escrito. Toque de novo para parar. O texto é acrescentado ao que já estava escrito, nunca apaga.</div>
+
+    <div class="bloco">
+      <h2>👤 Identificação</h2>
+      <div class="campo">
+        <label for="f-nome">Nome do paciente</label>
+        <input type="text" id="f-nome" placeholder="Nome completo">
+      </div>
+      <div class="campo campo-duplo">
+        <div>
+          <label for="f-data">Data da avaliação</label>
+          <input type="date" id="f-data">
+        </div>
+      </div>
+    </div>
+
+    <div class="bloco">
+      <h2>📋 Indicação Clínica</h2>
+      <div class="campo"><textarea id="f-indicacao" placeholder="Quem indicou, encaminhamento, CID…"></textarea></div>
+    </div>
+
+    <div class="bloco">
+      <h2>💬 Queixa Principal</h2>
+      <div class="campo"><textarea id="f-queixa" placeholder="Nas palavras do paciente, se possível"></textarea></div>
+    </div>
+
+    <div class="bloco">
+      <h2>📖 História da Doença Atual (H.D.A.)</h2>
+      <div class="campo campo-duplo">
+        <div>
+          <label for="f-idade">Idade</label>
+          <input type="number" id="f-idade" min="0" max="130" placeholder="anos">
+        </div>
+        <div>
+          <label>Sexo</label>
+          <div class="chips" id="f-sexo" data-valor=""></div>
+        </div>
+      </div>
+      <div class="campo"><textarea id="f-hda" placeholder="Início, evolução, fatores de melhora e piora…"></textarea></div>
+    </div>
+
+    <div class="bloco">
+      <h2>🗂️ História Pregressa da Doença (H.P.P.)</h2>
+      <div class="campo"><textarea id="f-hpp" placeholder="Episódios anteriores, cirurgias, comorbidades…"></textarea></div>
+    </div>
+
+    <div class="bloco">
+      <h2>🏠 História Social</h2>
+      <p class="dica">Toque nas opções para marcar. Os campos de escrever só aparecem quando fazem sentido.</p>
+
+      <div class="linha-social">
+        <label>Trabalho</label>
+        <div class="chips" id="s-trabalho" data-valor=""></div>
+        <div class="sub-campo">
+          <input type="text" id="s-trabalho-qual" placeholder="Com o que trabalha?">
+        </div>
+      </div>
+
+      <div class="linha-social">
+        <label>Atividade física</label>
+        <div class="chips" id="s-atividade" data-valor=""></div>
+        <div class="sub-campo">
+          <input type="text" id="s-atividade-qual" placeholder="O que faz? Com que frequência?">
+        </div>
+      </div>
+
+      <div class="linha-social">
+        <label>Sono</label>
+        <div class="chips" id="s-sono" data-valor=""></div>
+        <div class="sub-campo">
+          <input type="text" id="s-sono-obs" placeholder="Quantas horas, acorda à noite, dor ao deitar…">
+        </div>
+      </div>
+
+      <div class="linha-social">
+        <label>Alimentação</label>
+        <div class="chips" id="s-alimentacao" data-valor=""></div>
+        <div class="sub-campo">
+          <input type="text" id="s-alimentacao-obs" placeholder="Como costuma comer, restrições…">
+        </div>
+      </div>
+
+      <div class="linha-social">
+        <label>Emocional <span style="font-weight:normal; text-transform:none;">(pode marcar mais de um)</span></label>
+        <div class="chips" id="s-emocional" data-multi="1" data-valor="[]"></div>
+        <div class="sub-campo oculto" id="s-emocional-sub">
+          <input type="text" id="s-emocional-texto" placeholder="O que mais? Descreva com as suas palavras">
+        </div>
+      </div>
+
+      <div class="linha-social">
+        <label>Outros</label>
+        <div class="chips" id="s-outros" data-valor=""></div>
+        <div class="sub-campo">
+          <textarea id="s-outros-texto" placeholder="O que mais é importante saber?"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="bloco">
+      <h2>💊 Medicamentos</h2>
+      <p class="dica">Uma linha por medicamento: nome, para que serve e desde quando toma.</p>
+      <div id="med-lista"></div>
+      <button type="button" class="add-linha-btn" onclick="adicionarMedicamento()">+ Adicionar medicamento</button>
+    </div>
+
+    <div class="bloco">
+      <h2>🔎 Exame Físico</h2>
+      <div class="campo">
+        <label for="f-dor-caracteristica">Característica da dor</label>
+        <input type="text" id="f-dor-caracteristica" placeholder="Ex: queimação, pontada, peso">
+      </div>
+      <div class="campo">
+        <label for="f-dor-tipo">Tipo</label>
+        <input type="text" id="f-dor-tipo" placeholder="Ex: mecânica, inflamatória, neuropática">
+      </div>
+      <div class="campo">
+        <label for="f-dor-localizacao">Localização</label>
+        <input type="text" id="f-dor-localizacao" placeholder="Ex: lombar direita, irradiando para a coxa">
+      </div>
+      <div class="campo">
+        <label for="f-dor-frequencia">Frequência</label>
+        <input type="text" id="f-dor-frequencia" placeholder="Ex: diária, aos esforços, à noite">
+      </div>
+      <div class="campo">
+        <label>EVA — escala de dor</label>
+        <div class="eva-wrap">
+          <div class="eva-topo">
+            <div class="eva-valor" id="eva-valor">0</div>
+            <div class="eva-rotulo" id="eva-rotulo">Sem dor</div>
+          </div>
+          <input type="range" id="f-eva" min="0" max="10" step="1" value="0">
+          <div class="eva-escala"><span>0</span><span>5</span><span>10</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bloco">
+      <h2>🧍 Inspeção Estática</h2>
+      <div class="campo"><textarea id="f-inspecao-estatica" placeholder="Postura, assimetrias, alinhamento…"></textarea></div>
+    </div>
+
+    <div class="bloco">
+      <h2>🚶 Inspeção Dinâmica</h2>
+      <div class="campo"><textarea id="f-inspecao-dinamica" placeholder="Marcha, movimento, compensações…"></textarea></div>
+    </div>
+
+    <div class="bloco">
+      <h2>🧪 Testes Gerais / Ortopédicos / Neurológicos</h2>
+      <div class="campo"><textarea id="f-testes" placeholder="Testes realizados e resultados"></textarea></div>
+    </div>
+
+    <div class="bloco">
+      <h2>🩻 Exames Complementares</h2>
+      <div class="campo"><textarea id="f-exames" placeholder="Raio-X, ressonância, laudos…"></textarea></div>
+    </div>
+
+    <div class="bloco">
+      <h2>🎯 Diagnóstico Fisioterapêutico</h2>
+      <div class="campo"><textarea id="f-diagnostico" placeholder="Conclusão da avaliação"></textarea></div>
+    </div>
+
+    <div class="bloco bloco-tto">
+      <h2>🧾 TTO — Tratamento</h2>
+      <div class="campo">
+        <label for="f-tto-plano">Plano Terapêutico</label>
+        <textarea id="f-tto-plano" placeholder="Conduta geral, fases do tratamento…"></textarea>
+      </div>
+      <div class="campo">
+        <label for="f-tto-procedimentos">Procedimentos</label>
+        <textarea id="f-tto-procedimentos" placeholder="Técnicas, recursos, exercícios…"></textarea>
+      </div>
+      <div class="campo">
+        <label for="f-tto-quantidade">Quantidade de atendimentos</label>
+        <input type="text" id="f-tto-quantidade" placeholder="Ex: 10 sessões, 2x por semana">
+      </div>
+      <div class="campo">
+        <label for="f-tto-objetivos">Objetivos</label>
+        <textarea id="f-tto-objetivos" placeholder="O que se espera alcançar e em quanto tempo"></textarea>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<div class="barra-acoes oculto" id="barra-form">
+  <button type="button" class="btn btn-secundario" onclick="irParaLista()">Cancelar</button>
+  <button type="button" class="btn btn-principal" onclick="salvarAnamnese()">Salvar anamnese</button>
+</div>
+
+<div class="barra-acoes oculto" id="barra-leitura">
+  <button type="button" class="btn btn-secundario" onclick="copiarTexto()">Copiar texto</button>
+  <button type="button" class="btn btn-secundario" onclick="window.print()">Imprimir</button>
+  <button type="button" class="btn btn-principal" onclick="editarAtual()">Editar</button>
+  <button type="button" class="btn btn-perigo" onclick="excluirAtual()">🗑️</button>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ============================================================
+// Armazenamento — tenta o navegador; se estiver bloqueado (prévia dentro de
+// um painel, aba anônima em alguns casos), guarda só na memória da sessão.
+// ============================================================
+const PROFISSIONAL = 'Dr. Fellipe Carvalho';
+const CHAVE = 'anamneses.v1';
+let memoria = null;
+
+function lerTudo(){
+  if (memoria) return memoria;
+  try{
+    const bruto = localStorage.getItem(CHAVE);
+    const lista = bruto ? JSON.parse(bruto) : [];
+    return Array.isArray(lista) ? lista : [];
+  }catch(err){
+    memoria = [];
+    return memoria;
+  }
+}
+
+function gravarTudo(lista){
+  if (memoria){ memoria = lista; return true; }
+  try{
+    localStorage.setItem(CHAVE, JSON.stringify(lista));
+    return true;
+  }catch(err){
+    memoria = lista;
+    toast('Salvo só nesta sessão — o navegador bloqueou o armazenamento');
+    return true;
+  }
+}
+
+// só o que deve aparecer na tela — as excluídas continuam guardadas como
+// "marca de exclusão", senão elas voltariam do nada na próxima sincronização
+function lerVisiveis(){
+  return lerTudo().filter(a => !a.excluido);
+}
+
+// ============================================================
+// Sincronização com a planilha (opcional)
+// ------------------------------------------------------------
+// O app funciona sozinho, sem internet. Se houver uma URL do Apps Script
+// guardada NESTE aparelho, ele também manda e busca da planilha.
+// A URL nunca vai no arquivo publicado: fica só no armazenamento local.
+// ============================================================
+const CHAVE_URL = 'anamnese.urlScript';
+let sincronizando = false;
+
+function getUrlScript(){
+  try{ return localStorage.getItem(CHAVE_URL) || ''; }
+  catch(err){ return memoriaUrl || ''; }
+}
+let memoriaUrl = '';
+
+function salvarUrlScript(){
+  const campo = document.getElementById('url-script');
+  const valor = campo.value.trim();
+  if (valor && valor.indexOf('/exec') === -1){
+    toast('Essa URL não termina em /exec — confira se copiou a certa');
+    return;
+  }
+  try{ localStorage.setItem(CHAVE_URL, valor); }
+  catch(err){ memoriaUrl = valor; }
+  if (!valor){ marcarStatus('', 'só neste aparelho'); toast('URL removida'); return; }
+  toast('URL salva — sincronizando…');
+  sincronizar(false);
+}
+
+function marcarStatus(estado, texto){
+  const dot = document.getElementById('sync-dot');
+  dot.className = estado || '';
+  document.getElementById('sync-txt').textContent = texto;
+}
+
+// leitura pela URL (JSONP), que atravessa o bloqueio de origem do Apps Script
+let contadorJsonp = 0;
+function jsonp(url, params){
+  return new Promise((resolve, reject) => {
+    const nome = 'anam_cb_' + (contadorJsonp++) + '_' + Math.floor(Math.random()*1e9);
+    const script = document.createElement('script');
+    let terminou = false;
+    const limpar = () => { delete window[nome]; script.remove(); clearTimeout(relogio); };
+    window[nome] = dados => { terminou = true; limpar(); resolve(dados); };
+    const relogio = setTimeout(() => {
+      if (!terminou){ limpar(); reject(new Error('a planilha demorou demais para responder')); }
+    }, 20000);
+    script.onerror = () => { if (!terminou){ limpar(); reject(new Error('não consegui falar com a planilha')); } };
+    const qs = Object.keys(params).map(k => encodeURIComponent(k)+'='+encodeURIComponent(params[k])).join('&');
+    script.src = url + (url.indexOf('?') >= 0 ? '&' : '?') + qs + '&callback=' + nome;
+    document.head.appendChild(script);
+  });
+}
+
+// escrita: tenta POST (aguenta texto longo); se falhar, tenta pela URL
+async function enviarParaPlanilha(url, anamnese){
+  const payload = JSON.stringify(anamnese);
+  try{
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify({action:'salvar', payload}),
+      redirect: 'follow'
+    });
+    const dados = JSON.parse(await r.text());
+    if (dados && dados.ok) return true;
+    throw new Error(dados && dados.erro ? dados.erro : 'resposta inesperada');
+  }catch(err){
+    try{
+      const dados = await jsonp(url, {action:'salvar', payload});
+      return !!(dados && dados.ok);
+    }catch(err2){
+      return false;
+    }
+  }
+}
+
+async function sincronizar(silencioso){
+  const url = getUrlScript();
+  if (!url){
+    marcarStatus('', 'só neste aparelho');
+    if (!silencioso) toast('Cole a URL do Apps Script primeiro');
+    return;
+  }
+  if (sincronizando) return;
+  sincronizando = true;
+  marcarStatus('sync', 'sincronizando…');
+  try{
+    const resposta = await jsonp(url, {action:'listar'});
+    if (!resposta || !resposta.ok) throw new Error((resposta && resposta.erro) || 'a planilha respondeu com erro');
+
+    const remotas = resposta.anamneses || [];
+    const juntas = {};
+    lerTudo().forEach(a => { juntas[a.id] = a; });
+
+    // o que está mais novo lá desce para cá
+    let baixadas = 0;
+    const remotasPorId = {};
+    remotas.forEach(r => {
+      remotasPorId[r.id] = r;
+      const local = juntas[r.id];
+      if (!local || (r.atualizadoEm || 0) > (local.atualizadoEm || 0)){
+        juntas[r.id] = r;
+        baixadas++;
+      }
+    });
+
+    const todas = Object.keys(juntas).map(k => juntas[k]);
+    gravarTudo(todas);
+    renderLista();
+
+    // o que está mais novo aqui sobe para lá
+    const paraSubir = todas.filter(a => {
+      const r = remotasPorId[a.id];
+      return !r || (a.atualizadoEm || 0) > (r.atualizadoEm || 0);
+    });
+    let enviadas = 0, falhas = 0;
+    for (let i = 0; i < paraSubir.length; i++){
+      const ok = await enviarParaPlanilha(url, paraSubir[i]);
+      if (ok) enviadas++; else falhas++;
+    }
+
+    if (falhas > 0){
+      marcarStatus('erro', falhas + ' não subiu');
+      if (!silencioso) toast(`${enviadas} enviada(s), ${falhas} não consegui enviar — tente de novo`);
+    } else {
+      marcarStatus('ok', 'na planilha');
+      if (!silencioso) toast(`Tudo certo — ${baixadas} recebida(s), ${enviadas} enviada(s)`);
+    }
+  }catch(err){
+    marcarStatus('erro', 'sem conexão');
+    if (!silencioso) toast('Não consegui sincronizar: ' + err.message);
+  }finally{
+    sincronizando = false;
+  }
+}
+
+// manda uma anamnese sozinha, sem travar a tela
+function enviarEmSegundoPlano(anamnese){
+  const url = getUrlScript();
+  if (!url) return;
+  marcarStatus('sync', 'enviando…');
+  enviarParaPlanilha(url, anamnese).then(ok => {
+    marcarStatus(ok ? 'ok' : 'erro', ok ? 'na planilha' : 'não subiu — sincronize');
+  });
+}
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function hojeISO(){
+  const d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function formatarData(iso){
+  if (!iso) return '';
+  const p = iso.split('-');
+  return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
+}
+function normalizar(s){
+  return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+// ============================================================
+// Grupos de chips
+// ============================================================
+const CHIPS = {
+  'f-sexo':        ['Feminino','Masculino'],
+  's-trabalho':    ['Trabalha','Não trabalha'],
+  's-atividade':   ['Faz','Não faz'],
+  's-sono':        ['Regular','Irregular'],
+  's-alimentacao': ['Regular','Irregular'],
+  's-emocional':   ['Ansioso','Estressado','Nervoso','Outros'],
+  's-outros':      ['Sim','Não']
+};
+const CHIPS_ALERTA = {'s-emocional': true, 's-sono': ['Irregular'], 's-alimentacao': ['Irregular']};
+
+function montarChips(){
+  Object.keys(CHIPS).forEach(id => {
+    const cont = document.getElementById(id);
+    const multi = cont.dataset.multi === '1';
+    cont.innerHTML = '';
+    CHIPS[id].forEach(opcao => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.textContent = opcao;
+      b.dataset.opcao = opcao;
+      b.addEventListener('click', () => {
+        if (multi){
+          const atuais = JSON.parse(cont.dataset.valor || '[]');
+          const i = atuais.indexOf(opcao);
+          if (i === -1) atuais.push(opcao); else atuais.splice(i, 1);
+          cont.dataset.valor = JSON.stringify(atuais);
+        } else {
+          cont.dataset.valor = (cont.dataset.valor === opcao) ? '' : opcao;
+        }
+        pintarChips(id);
+        aoMudarSocial();
+      });
+      cont.appendChild(b);
+    });
+    pintarChips(id);
+  });
+}
+
+function pintarChips(id){
+  const cont = document.getElementById(id);
+  const multi = cont.dataset.multi === '1';
+  const valor = multi ? JSON.parse(cont.dataset.valor || '[]') : cont.dataset.valor;
+  const regraAlerta = CHIPS_ALERTA[id];
+  cont.querySelectorAll('.chip').forEach(b => {
+    const marcado = multi ? valor.indexOf(b.dataset.opcao) !== -1 : valor === b.dataset.opcao;
+    b.classList.remove('ativo','ativo-alerta');
+    if (!marcado) return;
+    const alerta = regraAlerta === true || (Array.isArray(regraAlerta) && regraAlerta.indexOf(b.dataset.opcao) !== -1);
+    b.classList.add(alerta ? 'ativo-alerta' : 'ativo');
+  });
+}
+
+function pegarChips(id){
+  const cont = document.getElementById(id);
+  return cont.dataset.multi === '1' ? JSON.parse(cont.dataset.valor || '[]') : (cont.dataset.valor || '');
+}
+function porChips(id, valor){
+  const cont = document.getElementById(id);
+  cont.dataset.valor = cont.dataset.multi === '1' ? JSON.stringify(valor || []) : (valor || '');
+  pintarChips(id);
+}
+
+// o campo de escrever do emocional só aparece quando "Outros" está marcado
+function aoMudarSocial(){
+  const emocional = pegarChips('s-emocional') || [];
+  document.getElementById('s-emocional-sub').classList.toggle('oculto', emocional.indexOf('Outros') === -1);
+}
+
+// ============================================================
+// EVA
+// ============================================================
+const EVA_ROTULOS = ['Sem dor','Dor muito leve','Dor leve','Dor leve','Dor moderada','Dor moderada','Dor moderada','Dor intensa','Dor intensa','Dor muito intensa','Pior dor possível'];
+function corEVA(v){
+  if (v === 0) return '#2f9e5b';
+  if (v <= 3) return '#7ab648';
+  if (v <= 6) return '#c98a1e';
+  if (v <= 8) return '#d9642c';
+  return '#c14a4a';
+}
+function atualizarEVA(){
+  const v = parseInt(document.getElementById('f-eva').value, 10);
+  const alvo = document.getElementById('eva-valor');
+  alvo.textContent = v;
+  alvo.style.background = corEVA(v);
+  const rot = document.getElementById('eva-rotulo');
+  rot.textContent = EVA_ROTULOS[v];
+  rot.style.color = corEVA(v);
+}
+document.getElementById('f-eva').addEventListener('input', atualizarEVA);
+
+// ============================================================
+// Medicamentos
+// ============================================================
+function adicionarMedicamento(dados){
+  const lista = document.getElementById('med-lista');
+  const item = document.createElement('div');
+  item.className = 'med-item';
+
+  const topo = document.createElement('div');
+  topo.className = 'med-topo';
+  const num = document.createElement('span');
+  num.className = 'med-num';
+  const nome = document.createElement('input');
+  nome.type = 'text';
+  nome.placeholder = 'Nome do medicamento';
+  nome.className = 'med-nome';
+  nome.value = dados && dados.nome ? dados.nome : '';
+  const lixo = document.createElement('button');
+  lixo.type = 'button';
+  lixo.className = 'med-remover';
+  lixo.textContent = '🗑️';
+  lixo.title = 'Remover este medicamento';
+  lixo.addEventListener('click', () => { item.remove(); renumerarMedicamentos(); });
+  topo.appendChild(num); topo.appendChild(nome); topo.appendChild(lixo);
+
+  const paraQue = document.createElement('input');
+  paraQue.type = 'text';
+  paraQue.placeholder = 'Para que serve';
+  paraQue.className = 'med-paraque';
+  paraQue.style.marginBottom = '7px';
+  paraQue.value = dados && dados.paraQue ? dados.paraQue : '';
+
+  const desde = document.createElement('input');
+  desde.type = 'text';
+  desde.placeholder = 'Desde quando toma';
+  desde.className = 'med-desde';
+  desde.value = dados && dados.desde ? dados.desde : '';
+
+  item.appendChild(topo); item.appendChild(paraQue); item.appendChild(desde);
+  lista.appendChild(item);
+  renumerarMedicamentos();
+  if (!dados) nome.focus();
+}
+
+function renumerarMedicamentos(){
+  document.querySelectorAll('#med-lista .med-item').forEach((el, i) => {
+    el.querySelector('.med-num').textContent = i + 1;
+  });
+}
+
+function pegarMedicamentos(){
+  return Array.from(document.querySelectorAll('#med-lista .med-item')).map(el => ({
+    nome: el.querySelector('.med-nome').value.trim(),
+    paraQue: el.querySelector('.med-paraque').value.trim(),
+    desde: el.querySelector('.med-desde').value.trim()
+  })).filter(m => m.nome || m.paraQue || m.desde);
+}
+
+// ============================================================
+// Navegação entre telas
+// ============================================================
+let idAtual = null;
+
+function mostrarTela(qual){
+  if (typeof pararDitado === 'function') pararDitado();
+  document.getElementById('view-lista').classList.toggle('oculto', qual !== 'lista');
+  document.getElementById('view-form').classList.toggle('oculto', qual !== 'form');
+  document.getElementById('view-leitura').classList.toggle('oculto', qual !== 'leitura');
+  document.getElementById('barra-form').classList.toggle('oculto', qual !== 'form');
+  document.getElementById('barra-leitura').classList.toggle('oculto', qual !== 'leitura');
+  document.getElementById('voltar-btn').classList.toggle('oculto', qual === 'lista');
+  window.scrollTo(0, 0);
+}
+
+// a faixa abaixo do nome do profissional diz onde você está:
+// paciente aberto, anamnese nova, edição. Na lista ela some.
+function porContexto(titulo, detalhe){
+  const el = document.getElementById('header-contexto');
+  if (!titulo){ el.classList.add('oculto'); el.innerHTML = ''; return; }
+  el.classList.remove('oculto');
+  el.textContent = titulo;
+  if (detalhe){
+    const s = document.createElement('span');
+    s.textContent = detalhe;
+    el.appendChild(s);
+  }
+}
+
+function irParaLista(){
+  idAtual = null;
+  porContexto('');
+  mostrarTela('lista');
+  renderLista();
+}
+
+function limparFormulario(){
+  ['f-nome','f-indicacao','f-queixa','f-idade','f-hda','f-hpp','s-trabalho-qual','s-atividade-qual',
+   's-sono-obs','s-alimentacao-obs','s-emocional-texto','s-outros-texto',
+   'f-dor-caracteristica','f-dor-tipo','f-dor-localizacao','f-dor-frequencia',
+   'f-inspecao-estatica','f-inspecao-dinamica','f-testes','f-exames','f-diagnostico',
+   'f-tto-plano','f-tto-procedimentos','f-tto-quantidade','f-tto-objetivos']
+    .forEach(id => { document.getElementById(id).value = ''; });
+  Object.keys(CHIPS).forEach(id => porChips(id, document.getElementById(id).dataset.multi === '1' ? [] : ''));
+  document.getElementById('f-data').value = hojeISO();
+  document.getElementById('f-eva').value = 0;
+  document.getElementById('med-lista').innerHTML = '';
+  adicionarMedicamento();
+  atualizarEVA();
+  aoMudarSocial();
+  document.getElementById('aviso-obrigatorio').style.display = 'none';
+  document.querySelectorAll('.campo-faltando').forEach(el => el.classList.remove('campo-faltando'));
+}
+
+function novaAnamnese(){
+  idAtual = null;
+  limparFormulario();
+  const busca = document.getElementById('busca-input').value.trim();
+  if (busca) document.getElementById('f-nome').value = busca;
+  porContexto('Nova anamnese', 'Preencha o que for possível — dá para completar depois');
+  mostrarTela('form');
+}
+
+// ============================================================
+// Ler e gravar o formulário
+// ============================================================
+function pegar(id){ return document.getElementById(id).value.trim(); }
+function por(id, v){ document.getElementById(id).value = v || ''; }
+
+function coletarFormulario(){
+  return {
+    id: idAtual || ('a' + Date.now() + Math.floor(Math.random()*1000)),
+    nome: pegar('f-nome'),
+    data: document.getElementById('f-data').value || hojeISO(),
+    indicacao: pegar('f-indicacao'),
+    queixa: pegar('f-queixa'),
+    idade: pegar('f-idade'),
+    sexo: pegarChips('f-sexo'),
+    hda: pegar('f-hda'),
+    hpp: pegar('f-hpp'),
+    social: {
+      trabalho: pegarChips('s-trabalho'),
+      trabalhoQual: pegar('s-trabalho-qual'),
+      atividade: pegarChips('s-atividade'),
+      atividadeQual: pegar('s-atividade-qual'),
+      sono: pegarChips('s-sono'),
+      sonoObs: pegar('s-sono-obs'),
+      alimentacao: pegarChips('s-alimentacao'),
+      alimentacaoObs: pegar('s-alimentacao-obs'),
+      emocional: pegarChips('s-emocional'),
+      emocionalTexto: pegar('s-emocional-texto'),
+      outros: pegarChips('s-outros'),
+      outrosTexto: pegar('s-outros-texto')
+    },
+    medicamentos: pegarMedicamentos(),
+    exame: {
+      caracteristica: pegar('f-dor-caracteristica'),
+      tipo: pegar('f-dor-tipo'),
+      localizacao: pegar('f-dor-localizacao'),
+      frequencia: pegar('f-dor-frequencia'),
+      eva: parseInt(document.getElementById('f-eva').value, 10)
+    },
+    inspecaoEstatica: pegar('f-inspecao-estatica'),
+    inspecaoDinamica: pegar('f-inspecao-dinamica'),
+    testes: pegar('f-testes'),
+    examesComplementares: pegar('f-exames'),
+    diagnostico: pegar('f-diagnostico'),
+    tto: {
+      plano: pegar('f-tto-plano'),
+      procedimentos: pegar('f-tto-procedimentos'),
+      quantidade: pegar('f-tto-quantidade'),
+      objetivos: pegar('f-tto-objetivos')
+    }
+  };
+}
+
+function preencherFormulario(a){
+  por('f-nome', a.nome);
+  document.getElementById('f-data').value = a.data || hojeISO();
+  por('f-indicacao', a.indicacao);
+  por('f-queixa', a.queixa);
+  por('f-idade', a.idade);
+  porChips('f-sexo', a.sexo);
+  por('f-hda', a.hda);
+  por('f-hpp', a.hpp);
+
+  const s = a.social || {};
+  porChips('s-trabalho', s.trabalho);
+  por('s-trabalho-qual', s.trabalhoQual);
+  porChips('s-atividade', s.atividade);
+  por('s-atividade-qual', s.atividadeQual);
+  porChips('s-sono', s.sono);
+  por('s-sono-obs', s.sonoObs);
+  porChips('s-alimentacao', s.alimentacao);
+  por('s-alimentacao-obs', s.alimentacaoObs);
+  porChips('s-emocional', s.emocional || []);
+  por('s-emocional-texto', s.emocionalTexto);
+  porChips('s-outros', s.outros);
+  por('s-outros-texto', s.outrosTexto);
+  aoMudarSocial();
+
+  document.getElementById('med-lista').innerHTML = '';
+  const meds = a.medicamentos || [];
+  if (meds.length) meds.forEach(m => adicionarMedicamento(m));
+  else adicionarMedicamento();
+
+  const e = a.exame || {};
+  por('f-dor-caracteristica', e.caracteristica);
+  por('f-dor-tipo', e.tipo);
+  por('f-dor-localizacao', e.localizacao);
+  por('f-dor-frequencia', e.frequencia);
+  document.getElementById('f-eva').value = e.eva != null ? e.eva : 0;
+  atualizarEVA();
+
+  por('f-inspecao-estatica', a.inspecaoEstatica);
+  por('f-inspecao-dinamica', a.inspecaoDinamica);
+  por('f-testes', a.testes);
+  por('f-exames', a.examesComplementares);
+  por('f-diagnostico', a.diagnostico);
+
+  const t = a.tto || {};
+  por('f-tto-plano', t.plano);
+  por('f-tto-procedimentos', t.procedimentos);
+  por('f-tto-quantidade', t.quantidade);
+  por('f-tto-objetivos', t.objetivos);
+}
+
+function salvarAnamnese(){
+  const nomeEl = document.getElementById('f-nome');
+  document.querySelectorAll('.campo-faltando').forEach(el => el.classList.remove('campo-faltando'));
+  if (!nomeEl.value.trim()){
+    const aviso = document.getElementById('aviso-obrigatorio');
+    aviso.textContent = 'Falta o nome do paciente — é por ele que a busca funciona.';
+    aviso.style.display = 'block';
+    nomeEl.closest('.campo').classList.add('campo-faltando');
+    window.scrollTo(0, 0);
+    nomeEl.focus();
+    return;
+  }
+  document.getElementById('aviso-obrigatorio').style.display = 'none';
+
+  const dados = coletarFormulario();
+  dados.atualizadoEm = Date.now();
+  dados.excluido = false;
+  const lista = lerTudo();
+  const i = lista.findIndex(x => x.id === dados.id);
+  if (i === -1) lista.push(dados); else lista[i] = dados;
+  gravarTudo(lista);
+  idAtual = dados.id;
+  toast('Anamnese salva ✔');
+  abrirLeitura(dados.id);
+  enviarEmSegundoPlano(dados);
+}
+
+// ============================================================
+// Lista e busca
+// ============================================================
+function renderLista(){
+  const termo = normalizar(document.getElementById('busca-input').value.trim());
+  const todas = lerVisiveis().slice().sort((a, b) => (a.data < b.data ? 1 : a.data > b.data ? -1 : 0));
+  const achadas = termo ? todas.filter(a => normalizar(a.nome).indexOf(termo) !== -1) : todas;
+
+  const titulo = document.getElementById('lista-titulo');
+  titulo.textContent = termo
+    ? `${achadas.length} resultado${achadas.length === 1 ? '' : 's'} para "${document.getElementById('busca-input').value.trim()}"`
+    : `Anamneses salvas (${todas.length})`;
+
+  const wrap = document.getElementById('lista-resultado');
+  wrap.innerHTML = '';
+
+  if (achadas.length === 0){
+    const vazio = document.createElement('div');
+    vazio.className = 'vazio';
+    vazio.textContent = todas.length === 0
+      ? 'Nenhuma anamnese salva ainda. Toque em "+ Nova anamnese" para começar.'
+      : 'Nenhum paciente com esse nome. Confira a escrita ou crie uma anamnese nova.';
+    wrap.appendChild(vazio);
+    return;
+  }
+
+  // quantas avaliações cada paciente tem, para mostrar no cartão
+  const porPaciente = {};
+  todas.forEach(a => {
+    const k = normalizar(a.nome);
+    porPaciente[k] = (porPaciente[k] || 0) + 1;
+  });
+
+  achadas.forEach(a => {
+    const card = document.createElement('div');
+    card.className = 'paciente-card';
+    card.addEventListener('click', () => abrirLeitura(a.id));
+
+    const nome = document.createElement('div');
+    nome.className = 'paciente-nome';
+    nome.textContent = a.nome;
+    card.appendChild(nome);
+
+    const meta = document.createElement('div');
+    meta.className = 'paciente-meta';
+    const dt = document.createElement('span');
+    dt.textContent = '📅 ' + formatarData(a.data);
+    meta.appendChild(dt);
+    if (a.idade){
+      const id = document.createElement('span');
+      id.textContent = a.idade + ' anos';
+      meta.appendChild(id);
+    }
+    if (a.exame && a.exame.eva != null && a.exame.eva > 0){
+      const eva = document.createElement('span');
+      eva.className = 'pill';
+      eva.style.background = corEVA(a.exame.eva);
+      eva.style.color = '#fff';
+      eva.textContent = 'EVA ' + a.exame.eva;
+      meta.appendChild(eva);
+    }
+    const total = porPaciente[normalizar(a.nome)];
+    if (total > 1){
+      const p = document.createElement('span');
+      p.className = 'pill pill-aval';
+      p.textContent = total + ' avaliações';
+      meta.appendChild(p);
+    }
+    card.appendChild(meta);
+
+    const resumo = a.queixa || a.diagnostico || a.indicacao;
+    if (resumo){
+      const q = document.createElement('div');
+      q.className = 'paciente-queixa';
+      q.textContent = resumo;
+      card.appendChild(q);
+    }
+
+    wrap.appendChild(card);
+  });
+}
+
+document.getElementById('busca-input').addEventListener('input', renderLista);
+
+// ============================================================
+// Leitura
+// ============================================================
+function textoSocial(s){
+  if (!s) return '';
+  const partes = [];
+  const juntar = (rotulo, escolha, texto) => {
+    if (!escolha && !texto) return;
+    partes.push(rotulo + ': ' + [escolha, texto].filter(Boolean).join(' — '));
+  };
+  juntar('Trabalho', s.trabalho, s.trabalhoQual);
+  juntar('Atividade física', s.atividade, s.atividadeQual);
+  juntar('Sono', s.sono, s.sonoObs);
+  juntar('Alimentação', s.alimentacao, s.alimentacaoObs);
+  if ((s.emocional && s.emocional.length) || s.emocionalTexto){
+    const lista = (s.emocional || []).filter(x => x !== 'Outros');
+    if (s.emocionalTexto) lista.push(s.emocionalTexto);
+    else if ((s.emocional || []).indexOf('Outros') !== -1) lista.push('outros');
+    partes.push('Emocional: ' + lista.join(', '));
+  }
+  juntar('Outros', s.outros === 'Não' && !s.outrosTexto ? 'nada a registrar' : (s.outros === 'Sim' ? '' : s.outros), s.outrosTexto);
+  return partes.join('\n');
+}
+
+function textoMedicamentos(meds){
+  if (!meds || !meds.length) return '';
+  return meds.map((m, i) => {
+    const p = [m.nome];
+    if (m.paraQue) p.push('para ' + m.paraQue);
+    if (m.desde) p.push('desde ' + m.desde);
+    return (i+1) + '. ' + p.join(' · ');
+  }).join('\n');
+}
+
+function textoExame(e){
+  if (!e) return '';
+  const partes = [];
+  if (e.caracteristica) partes.push('Característica da dor: ' + e.caracteristica);
+  if (e.tipo) partes.push('Tipo: ' + e.tipo);
+  if (e.localizacao) partes.push('Localização: ' + e.localizacao);
+  if (e.frequencia) partes.push('Frequência: ' + e.frequencia);
+  partes.push('EVA: ' + (e.eva != null ? e.eva : 0) + '/10 — ' + EVA_ROTULOS[e.eva != null ? e.eva : 0]);
+  return partes.join('\n');
+}
+
+function textoTTO(t){
+  if (!t) return '';
+  const partes = [];
+  if (t.plano) partes.push('Plano Terapêutico: ' + t.plano);
+  if (t.procedimentos) partes.push('Procedimentos: ' + t.procedimentos);
+  if (t.quantidade) partes.push('Quantidade de atendimentos: ' + t.quantidade);
+  if (t.objetivos) partes.push('Objetivos: ' + t.objetivos);
+  return partes.join('\n');
+}
+
+function blocosLeitura(a){
+  const idadeSexo = [a.idade ? a.idade + ' anos' : '', a.sexo].filter(Boolean).join(' · ');
+  return [
+    ['Indicação Clínica', a.indicacao],
+    ['Queixa Principal', a.queixa],
+    ['História da Doença Atual (H.D.A.)', [idadeSexo, a.hda].filter(Boolean).join('\n')],
+    ['História Pregressa da Doença (H.P.P.)', a.hpp],
+    ['História Social', textoSocial(a.social)],
+    ['Medicamentos', textoMedicamentos(a.medicamentos)],
+    ['Exame Físico', textoExame(a.exame)],
+    ['Inspeção Estática', a.inspecaoEstatica],
+    ['Inspeção Dinâmica', a.inspecaoDinamica],
+    ['Testes Gerais / Ortopédicos / Neurológicos', a.testes],
+    ['Exames Complementares', a.examesComplementares],
+    ['Diagnóstico Fisioterapêutico', a.diagnostico],
+    ['TTO — Tratamento', textoTTO(a.tto)]
+  ];
+}
+
+function abrirLeitura(id){
+  const a = lerTudo().find(x => x.id === id);
+  if (!a){ toast('Anamnese não encontrada'); irParaLista(); return; }
+  idAtual = id;
+
+  porContexto(a.nome, 'Avaliação de ' + formatarData(a.data));
+
+  const wrap = document.getElementById('leitura-conteudo');
+  wrap.innerHTML = '';
+
+  // cabeçalho do documento — é o que sai na impressão
+  const capa = document.createElement('div');
+  capa.className = 'leitura-bloco leitura-capa';
+  capa.innerHTML =
+    '<div class="capa-prof">' + PROFISSIONAL + '</div>' +
+    '<div class="capa-sub">Avaliação fisioterapêutica</div>' +
+    '<div class="capa-paciente"></div>' +
+    '<div class="capa-data"></div>';
+  capa.querySelector('.capa-paciente').textContent = a.nome;
+  capa.querySelector('.capa-data').textContent = 'Avaliação de ' + formatarData(a.data)
+    + (a.idade ? ' · ' + a.idade + ' anos' : '') + (a.sexo ? ' · ' + a.sexo : '');
+  wrap.appendChild(capa);
+
+  blocosLeitura(a).forEach(([titulo, conteudo]) => {
+    const bloco = document.createElement('div');
+    bloco.className = 'leitura-bloco';
+    const h = document.createElement('h3');
+    h.textContent = titulo;
+    const p = document.createElement('div');
+    p.className = 'leitura-texto' + (conteudo ? '' : ' leitura-vazio');
+    p.textContent = conteudo || 'não preenchido';
+    bloco.appendChild(h); bloco.appendChild(p);
+    wrap.appendChild(bloco);
+  });
+
+  mostrarTela('leitura');
+}
+
+function editarAtual(){
+  const a = lerTudo().find(x => x.id === idAtual);
+  if (!a) return;
+  preencherFormulario(a);
+  porContexto('Editando: ' + a.nome, 'Avaliação de ' + formatarData(a.data));
+  mostrarTela('form');
+}
+
+function excluirAtual(){
+  const btn = document.querySelector('#barra-leitura .btn-perigo');
+  if (btn.dataset.confirmar !== '1'){
+    btn.dataset.confirmar = '1';
+    btn.textContent = 'Excluir mesmo?';
+    btn.style.flex = '1.4';
+    toast('Toque de novo para confirmar a exclusão');
+    setTimeout(() => {
+      btn.dataset.confirmar = '';
+      btn.textContent = '🗑️';
+      btn.style.flex = '';
+    }, 4000);
+    return;
+  }
+  // não apaga de vez: marca como excluída, para a exclusão também chegar
+  // na planilha e nos outros aparelhos
+  const lista = lerTudo();
+  const alvo = lista.find(x => x.id === idAtual);
+  if (alvo){
+    alvo.excluido = true;
+    alvo.atualizadoEm = Date.now();
+    gravarTudo(lista);
+    enviarEmSegundoPlano(alvo);
+  }
+  btn.dataset.confirmar = '';
+  btn.textContent = '🗑️';
+  btn.style.flex = '';
+  toast('Anamnese excluída');
+  irParaLista();
+}
+
+function copiarTexto(){
+  const a = lerTudo().find(x => x.id === idAtual);
+  if (!a) return;
+  let txt = PROFISSIONAL + ' — Avaliação fisioterapêutica\n\n'
+          + 'ANAMNESE — ' + a.nome + '\nData da avaliação: ' + formatarData(a.data) + '\n';
+  blocosLeitura(a).forEach(([titulo, conteudo]) => {
+    if (conteudo) txt += '\n' + titulo.toUpperCase() + '\n' + conteudo + '\n';
+  });
+  const finalizar = ok => toast(ok ? 'Texto copiado ✔ é só colar onde precisar' : 'Não consegui copiar aqui — use "Imprimir"');
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(() => finalizar(true)).catch(() => finalizar(false));
+  } else {
+    finalizar(false);
+  }
+}
+
+// ============================================================
+// Ditado por voz — usa o reconhecimento de fala do próprio navegador.
+// Funciona no Chrome (Android e computador). Onde não existe, os botões
+// nem aparecem, para não deixar botão morto na tela — no iPhone, o
+// microfone do teclado continua funcionando normalmente.
+// ============================================================
+const MotorVoz = window.SpeechRecognition || window.webkitSpeechRecognition;
+let vozAtiva = null;   // {rec, btn, campo}
+
+function pararDitado(){
+  if (!vozAtiva) return;
+  const {rec, btn} = vozAtiva;
+  vozAtiva = null;
+  btn.classList.remove('gravando');
+  btn.innerHTML = '🎤 Ditar';
+  try{ rec.stop(); }catch(err){ /* já parou */ }
+}
+
+function comecarDitado(btn, campo){
+  if (vozAtiva){
+    const mesmoCampo = vozAtiva.campo === campo;
+    pararDitado();
+    if (mesmoCampo) return;
+  }
+  let rec;
+  try{
+    rec = new MotorVoz();
+  }catch(err){
+    toast('Não consegui abrir o microfone neste navegador');
+    return;
+  }
+  rec.lang = 'pt-BR';
+  rec.continuous = true;
+  rec.interimResults = true;
+
+  const base = campo.value ? campo.value.replace(/\s+$/, '') + ' ' : '';
+  let finalizado = '';
+
+  rec.onresult = ev => {
+    let parcial = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++){
+      const trecho = ev.results[i][0].transcript;
+      if (ev.results[i].isFinal) finalizado += trecho;
+      else parcial += trecho;
+    }
+    campo.value = base + finalizado + parcial;
+    campo.scrollTop = campo.scrollHeight;
+  };
+  rec.onerror = ev => {
+    if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed'){
+      toast('Preciso da sua permissão para usar o microfone');
+    } else if (ev.error === 'no-speech'){
+      toast('Não ouvi nada — toque de novo e fale mais perto');
+    } else if (ev.error !== 'aborted'){
+      toast('O ditado parou: ' + ev.error);
+    }
+    pararDitado();
+  };
+  rec.onend = () => {
+    if (vozAtiva && vozAtiva.rec === rec) pararDitado();
+  };
+
+  try{
+    rec.start();
+  }catch(err){
+    toast('O microfone já está em uso');
+    return;
+  }
+  vozAtiva = {rec, btn, campo};
+  btn.classList.add('gravando');
+  btn.innerHTML = '⏹ Parar';
+  toast('Pode falar…');
+}
+
+function montarBotoesVoz(){
+  if (!MotorVoz) return;
+  document.getElementById('voz-aviso').classList.remove('oculto');
+  document.querySelectorAll('#view-form textarea').forEach(campo => {
+    const linha = document.createElement('div');
+    linha.className = 'voz-linha';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'voz-btn';
+    btn.innerHTML = '🎤 Ditar';
+    btn.addEventListener('click', () => comecarDitado(btn, campo));
+    linha.appendChild(btn);
+    campo.insertAdjacentElement('afterend', linha);
+  });
+}
+
+// ============================================================
+// Cópia de segurança — baixa um arquivo com tudo e sabe ler ele de volta.
+// ============================================================
+function exportarBackup(){
+  const lista = lerTudo();
+  if (!lista.length){ toast('Não há nada para salvar ainda'); return; }
+  const conteudo = JSON.stringify({app:'anamnese', versao:1, geradoEm:hojeISO(), anamneses:lista}, null, 2);
+  try{
+    const blob = new Blob([conteudo], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'anamneses-' + hojeISO() + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast(lista.length + ' anamnese(s) na cópia ✔');
+  }catch(err){
+    toast('Este navegador não deixou baixar o arquivo aqui');
+  }
+}
+
+document.getElementById('arquivo-backup').addEventListener('change', function(ev){
+  const arquivo = ev.target.files && ev.target.files[0];
+  ev.target.value = '';
+  if (!arquivo) return;
+  const leitor = new FileReader();
+  leitor.onload = () => {
+    let dados;
+    try{
+      dados = JSON.parse(leitor.result);
+    }catch(err){
+      toast('Não consegui ler esse arquivo — ele não parece uma cópia válida');
+      return;
+    }
+    const vindas = Array.isArray(dados) ? dados : (dados && Array.isArray(dados.anamneses) ? dados.anamneses : null);
+    if (!vindas){ toast('Arquivo sem anamneses dentro'); return; }
+
+    // junta com o que já existe: mesmo id vira atualização, id novo entra
+    const atuais = lerTudo();
+    const porId = {};
+    atuais.forEach(a => { porId[a.id] = a; });
+    let novas = 0, atualizadas = 0;
+    vindas.forEach(a => {
+      if (!a || !a.id || !a.nome) return;
+      const existente = porId[a.id];
+      if (!existente){ porId[a.id] = a; novas++; return; }
+      // se já existe, fica a versão mais recente
+      if ((a.atualizadoEm || 0) >= (existente.atualizadoEm || 0)){
+        porId[a.id] = a;
+        atualizadas++;
+      }
+    });
+    gravarTudo(Object.keys(porId).map(k => porId[k]));
+    renderLista();
+    toast(`${novas} nova(s) e ${atualizadas} atualizada(s) ✔`);
+  };
+  leitor.onerror = () => toast('Não consegui abrir o arquivo');
+  leitor.readAsText(arquivo);
+});
+
+// ============================================================
+// init
+// ============================================================
+montarChips();
+montarBotoesVoz();
+aoMudarSocial();
+atualizarEVA();
+document.getElementById('f-data').value = hojeISO();
+renderLista();
+
+// ============================================================
+// Conexão automática pelo "link mágico"
+// ------------------------------------------------------------
+// Se a página for aberta com  #planilha=<endereço>  no fim do endereço,
+// o app guarda esse endereço neste aparelho, limpa a barra de endereço e
+// já sincroniza. É assim que você conecta um celular novo sem digitar nada:
+// abre o link uma vez e pronto, ele nunca mais pergunta.
+//
+// O trecho depois do # não é enviado a servidor nenhum — fica só no navegador.
+// ============================================================
+function lerUrlDoLink(){
+  const bruto = (location.hash || '').replace(/^#/, '') || (location.search || '').replace(/^\?/, '');
+  if (!bruto) return '';
+  let achado = '';
+  bruto.split('&').forEach(par => {
+    const [chave, valor] = par.split('=');
+    if (chave === 'planilha' && valor) achado = decodeURIComponent(valor);
+  });
+  return achado;
+}
+
+function limparEnderecoDoLink(){
+  try{
+    history.replaceState(null, '', location.pathname + location.search.replace(/[?&]planilha=[^&]*/, '').replace(/^&/, '?'));
+  }catch(err){ /* navegador antigo — não faz mal, só continua com o # na barra */ }
+}
+
+(function iniciarSincronizacao(){
+  const doLink = lerUrlDoLink();
+  if (doLink && doLink.indexOf('/exec') !== -1){
+    try{ localStorage.setItem(CHAVE_URL, doLink); }
+    catch(err){ memoriaUrl = doLink; }
+    limparEnderecoDoLink();
+    document.getElementById('url-script').value = doLink;
+    toast('Conectado à sua planilha ✔ este aparelho não vai perguntar de novo');
+    sincronizar(true);
+    return;
+  }
+
+  const url = getUrlScript();
+  if (!url) { marcarStatus('', 'só neste aparelho'); return; }
+  document.getElementById('url-script').value = url;
+  sincronizar(true);
+})();
+</script>
+</body>
+</html>
